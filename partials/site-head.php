@@ -9,6 +9,8 @@ $siteName = (string) content('business.name', 'Olive Catering Company');
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<?php if (!empty($meta['preload_img']) && preg_match('/^(.*)-\d+\.webp$/', (string) $meta['preload_img'], $pm)): ?><link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="<?= e($pm[1] . '-480.webp 480w, ' . $pm[1] . '-960.webp 960w, ' . $pm[1] . '-1600.webp 1600w') ?>" imagesizes="(min-width: 900px) 42vw, 90vw">
+<?php endif; ?>
 <?php require OLIVE_ROOT . '/partials/loader-head.php'; ?>
 <?php require OLIVE_ROOT . '/partials/gtm-head.php'; ?>
 <title><?= e($meta['title']) ?></title>
@@ -29,8 +31,6 @@ $siteName = (string) content('business.name', 'Olive Catering Company');
 <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
-<link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('assets/css/main.css')) ?>">
 <?php if ($meta['schema'] !== ''): ?><script type="application/ld+json"><?= $meta['schema'] ?></script><?php endif; ?>
 </head>

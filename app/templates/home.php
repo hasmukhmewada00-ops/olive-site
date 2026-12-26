@@ -34,6 +34,7 @@ $meta = [
     'desc' => (string) content('seo.description', ''),
     'canonical' => canonical_url('/'),
     'schema' => schema_json(),
+    'preload_img' => (string) content('hero.image.src', ''),
 ];
 require OLIVE_ROOT . '/partials/site-head.php';
 ?>
