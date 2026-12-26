@@ -4,6 +4,8 @@
  */
 $meta += ['og_type' => 'website', 'og_image' => canonical_url('/assets/img/olive-share.jpg'), 'robots' => '', 'schema' => ''];
 $siteName = (string) content('business.name', 'Olive Catering Company');
+require_once OLIVE_ROOT . '/app/agents.php';
+agent_headers((string) $meta['canonical']);
 ?><!doctype html>
 <html lang="en-IN">
 <head>

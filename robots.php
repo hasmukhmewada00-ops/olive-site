@@ -12,6 +12,8 @@ if (is_staging()) {
 }
 
 echo "User-agent: *\n";
+// contentsignals.org: search and AI answers may use the site; model training may not.
+echo "Content-Signal: search=yes, ai-input=yes, ai-train=no\n";
 echo "Disallow: /admin/\n";
 echo "Disallow: /enquiry.php\n";
 echo "Disallow: /thank-you.php\n";

@@ -9,7 +9,7 @@ $base = $base ?? '';
       <p class="foot__text"><?= e(content('footer.text', '')) ?></p>
     </div>
     <nav aria-label="Footer">
-      <a href="<?= e($base) ?>#about">About</a><a href="<?= e($base) ?>#services">Services</a><a href="<?= e($base) ?>#menu">Menu</a><a href="<?= e($base) ?>#gallery">Gallery</a><a href="/blog/">Blog</a><a href="<?= e($base) ?>#contact">Contact</a>
+      <a href="/about/">About</a><a href="<?= e($base) ?>#services">Services</a><a href="<?= e($base) ?>#menu">Menu</a><a href="<?= e($base) ?>#gallery">Gallery</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/privacy.php">Privacy</a>
     </nav>
     <nav aria-label="Services">
       <?php require_once OLIVE_ROOT . '/app/services.php'; foreach (service_pages() as $fs => $fp): ?><a href="<?= e(service_url($fs)) ?>"><?= e($fp['nav']) ?></a><?php endforeach; ?>
@@ -77,5 +77,6 @@ $base = $base ?? '';
 
 <script src="<?= e(asset('assets/js/attribution.js')) ?>" defer></script>
 <script src="<?= e(asset('assets/js/main.js')) ?>" defer></script>
+<script src="<?= e(asset('assets/js/webmcp.js')) ?>" defer></script>
 </body>
 </html>

@@ -60,6 +60,8 @@ if ($faqs) {
 }
 $out[] = '## Pages';
 $out[] = '- [Home](' . canonical_url('/') . '): services, menus, hygiene, gallery, FAQ and enquiry form';
+$out[] = '- [About](' . canonical_url('/about/') . '): the company, kitchen, food safety and areas served';
+$out[] = '- [Contact](' . canonical_url('/contact/') . '): phone, WhatsApp, email and address';
 foreach (service_pages() as $sslug => $sp) {
     $out[] = '- [' . $sp['title'] . '](' . service_url($sslug, true) . '): ' . $sp['description'];
 }

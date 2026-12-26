@@ -15,6 +15,9 @@ $homeMod = date('Y-m-d', max(
 ));
 
 $urls = [['loc' => canonical_url('/'), 'lastmod' => $homeMod]];
+foreach (['about', 'contact'] as $pg) {
+    $urls[] = ['loc' => canonical_url('/' . $pg . '/'), 'lastmod' => $homeMod];
+}
 foreach (array_keys(service_pages()) as $svc) {
     $urls[] = ['loc' => service_url($svc, true), 'lastmod' => date('Y-m-d', (int) filemtime(OLIVE_ROOT . '/app/services.php'))];
 }

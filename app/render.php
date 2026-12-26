@@ -107,6 +107,23 @@ function schema_address(): array
     ];
 }
 
+function page_schema(string $type, string $title, string $path): string
+{
+    $url = canonical_url($path);
+    return json_encode(['@context' => 'https://schema.org', '@graph' => [
+        ['@type' => $type, '@id' => $url . '#page', 'url' => $url, 'name' => $title, 'inLanguage' => 'en-IN', 'about' => [
+            '@type' => ['LocalBusiness', 'FoodEstablishment'], '@id' => canonical_url('/#business'),
+            'name' => (string) content('business.name', 'Olive Catering Company'), 'url' => canonical_url('/'),
+            'image' => canonical_url('/assets/img/olive-share.jpg'), 'address' => schema_address(),
+            'telephone' => '+' . phone_digits((string) content('business.phone', '')), 'email' => (string) content('business.email', ''),
+        ]],
+        ['@type' => 'BreadcrumbList', 'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => canonical_url('/')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $title, 'item' => $url],
+        ]],
+    ]], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
+}
+
 /**
  * Entity graph for search and AI engines: LocalBusiness (caterer) + WebSite + FAQPage.
  * Only confirmed facts go into the schema; nothing marked confirmed:false is published.

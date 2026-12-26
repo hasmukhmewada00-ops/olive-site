@@ -48,6 +48,10 @@ ServerSignature Off
   RewriteRule ^services/([a-z0-9-]+)$ /services/$1/ [R=301,L]
   RewriteRule ^services/([a-z0-9-]+)/$ service.php?slug=$1 [L,QSA]
 
+  # About and contact pages
+  RewriteRule ^(about|contact)$ /$1/ [R=301,L]
+  RewriteRule ^(about|contact)/$ $1.php [L,QSA]
+
   # Block private folders and files from the web
   RewriteRule ^(app|data|docs|partials|blog-content)(/|$) - [F,L]
   RewriteRule (^|/)\. - [F,L]
