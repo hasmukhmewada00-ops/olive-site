@@ -94,6 +94,19 @@ function service_areas(bool $confirmedOnly = true): array
     return array_values(array_map(fn ($a) => $a['name'], array_filter($list, fn ($a) => !$confirmedOnly || ($a['confirmed'] ?? true) !== false)));
 }
 
+function schema_address(): array
+{
+    $a = content('business.address', []) ?: [];
+    return [
+        '@type' => 'PostalAddress',
+        'streetAddress' => $a['street'] ?? '',
+        'addressLocality' => $a['locality'] ?? '',
+        'addressRegion' => $a['region'] ?? '',
+        'postalCode' => $a['postal_code'] ?? '',
+        'addressCountry' => $a['country'] ?? 'IN',
+    ];
+}
+
 /**
  * Entity graph for search and AI engines: LocalBusiness (caterer) + WebSite + FAQPage.
  * Only confirmed facts go into the schema; nothing marked confirmed:false is published.
@@ -101,7 +114,6 @@ function service_areas(bool $confirmedOnly = true): array
 function schema_json(): string
 {
     $b = content('business', []);
-    $a = $b['address'] ?? [];
     $name = (string) ($b['name'] ?? 'Olive Catering Company');
     $services = [];
     foreach (content('features', []) as $f) {
@@ -123,14 +135,7 @@ function schema_json(): string
         'knowsAbout' => ['Wedding catering', 'Jain catering', 'Pure vegetarian catering', 'Corporate catering', 'Event catering', 'Live food counters'],
         'priceRange' => '₹₹',
         'foundingDate' => (string) ($b['established'] ?? ''),
-        'address' => [
-            '@type' => 'PostalAddress',
-            'streetAddress' => $a['street'] ?? '',
-            'addressLocality' => $a['locality'] ?? '',
-            'addressRegion' => $a['region'] ?? '',
-            'postalCode' => $a['postal_code'] ?? '',
-            'addressCountry' => $a['country'] ?? 'IN',
-        ],
+        'address' => schema_address(),
         'areaServed' => array_merge(
             array_map(fn ($c) => ['@type' => 'City', 'name' => $c . ', Gujarat'], service_areas()),
             [['@type' => 'AdministrativeArea', 'name' => 'Kutch district, Gujarat'], ['@type' => 'State', 'name' => 'Gujarat']]

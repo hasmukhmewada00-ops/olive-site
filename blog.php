@@ -27,7 +27,7 @@ if ($tagSlug !== '') {
 }
 
 $meta = [
-    'title' => $tagLabel !== '' ? $tagLabel . ' | Olive Catering Company Blog' : 'Catering Guides for Weddings & Events in Gandhidham | Olive Catering Company',
+    'title' => $tagLabel !== '' ? $tagLabel . ' | Olive Catering Company Blog' : 'Catering Guides & Menu Ideas for Weddings and Events | Olive',
     'robots' => $tagLabel !== '' ? 'noindex, follow' : '',
     'desc' => 'Practical guides from Olive Catering Company on planning pure veg and Jain catering for weddings, corporate events and celebrations in Gandhidham, Kutch and across Gujarat.',
     'canonical' => $tagLabel !== '' ? canonical_url(blog_tag_url($tagSlug)) : canonical_url('/blog/'),

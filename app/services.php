@@ -71,7 +71,7 @@ function service_pages(): array
         'jain-catering-gandhidham' => [
             'nav' => 'Jain catering',
             'title' => 'Jain Catering in Gandhidham & Kutch',
-            'seo_title' => 'Jain Caterers in Gandhidham & Kutch | Jain Catering, Pure Veg | Olive',
+            'seo_title' => 'Jain Caterers in Gandhidham & Kutch | Pure Veg | Olive',
             'description' => 'Jain catering in Gandhidham and across Kutch and Gujarat from Olive Catering Company. Pure veg kitchen; Jain menus without onion, garlic or root vegetables for weddings and functions.',
             'eyebrow' => 'Pure veg & Jain',
             'keyword' => 'Jain catering Gandhidham',
@@ -160,7 +160,7 @@ function service_pages(): array
         'pooja-festival-catering-gandhidham' => [
             'nav' => 'Pooja & festival catering',
             'title' => 'Pooja, Festival & Jamanvar Catering in Gandhidham',
-            'seo_title' => 'Pooja Catering in Gandhidham & Kutch | Festival & Jamanvar | Olive',
+            'seo_title' => 'Pooja & Festival Catering in Gandhidham & Kutch | Olive',
             'description' => 'Pure veg and Jain catering for pujas, festivals, Navratri and community jamanvar in Gandhidham, Kutch and across Gujarat from Olive Catering Company.',
             'eyebrow' => 'Pooja & festivals',
             'keyword' => 'pooja catering Gandhidham',
@@ -239,7 +239,7 @@ function service_pages(): array
         'catering-services-gujarat' => [
             'nav' => 'Areas we serve',
             'title' => 'Catering Services in Gandhidham, Kutch & Across Gujarat',
-            'seo_title' => 'Pure Veg Caterers in Gandhidham, Anjar, Bhuj, Kutch & Gujarat | Olive',
+            'seo_title' => 'Pure Veg Caterers in Gandhidham, Kutch & Gujarat | Olive',
             'description' => 'Olive Catering Company is based in Gandhidham and caters weddings, corporate events and celebrations in Anjar, Bhuj, Mundra, Kandla, across Kutch and across Gujarat.',
             'eyebrow' => 'Areas we serve',
             'keyword' => 'caterers in Kutch Gujarat',
@@ -318,7 +318,7 @@ function service_schema(array $page): string
             'url' => $url,
             'image' => canonical_url(service_img($page, 1600)),
             'areaServed' => $areas,
-            'provider' => ['@id' => canonical_url('/#business'), '@type' => 'FoodEstablishment', 'name' => (string) content('business.name', 'Olive Catering Company'), 'url' => canonical_url('/')],
+            'provider' => ['@id' => canonical_url('/#business'), '@type' => 'FoodEstablishment', 'name' => (string) content('business.name', 'Olive Catering Company'), 'url' => canonical_url('/'), 'image' => canonical_url('/assets/img/olive-share.jpg'), 'address' => schema_address(), 'telephone' => '+' . phone_digits((string) content('business.phone', ''))],
         ],
         [
             '@type' => 'BreadcrumbList',
